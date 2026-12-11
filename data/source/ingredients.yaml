@@ -1,0 +1,192 @@
+# Every ingredient: what it IS_A (category), and for compound ingredients what
+# it's MADE_WITH. Hidden allergens live here: soy sauce is made with wheat,
+# pesto with pine nuts and parmesan, parmesan with animal rennet, and so on.
+# `staple: true` means every kitchen is assumed to have it.
+# `aliases` help the chat agent understand what people type.
+
+# --- staples
+- {id: salt,         name: Salt,         emoji: 🧂, is: herb-spice, staple: true}
+- {id: black_pepper, name: Black pepper, emoji: 🌶️, is: herb-spice, staple: true, aliases: [pepper]}
+- {id: water,        name: Water,        emoji: 💧, is: drink, staple: true}
+
+# --- grains, flours, breads, pasta
+- {id: wheat,             name: Wheat,             emoji: 🌾, is: gluten-grain}
+- {id: barley,            name: Barley,            emoji: 🌾, is: gluten-grain}
+- {id: wheat_flour,       name: Wheat flour,       emoji: 🌾, is: baking, made_with: [wheat], aliases: [flour, plain flour, all-purpose flour, maida, atta]}
+- {id: gluten_free_flour, name: Gluten-free flour, emoji: 🌾, is: baking, aliases: [gf flour]}
+- {id: rice,              name: Rice,              emoji: 🍚, is: grain, aliases: [white rice]}
+- {id: basmati_rice,      name: Basmati rice,      emoji: 🍚, is: grain, aliases: [basmati]}
+- {id: arborio_rice,      name: Arborio rice,      emoji: 🍚, is: grain, aliases: [risotto rice, arborio]}
+- {id: oats,              name: Oats,              emoji: 🥣, is: grain, contains: [gluten], aliases: [oatmeal, rolled oats]}
+- {id: gf_oats,           name: Gluten-free oats,  emoji: 🥣, is: grain, aliases: [certified oats, certified gluten-free oats]}
+- {id: quinoa,            name: Quinoa,            emoji: 🥣, is: grain}
+- {id: corn,              name: Corn,              emoji: 🌽, is: grain, aliases: [maize, sweetcorn]}
+- {id: bulgur,            name: Bulgur wheat,      emoji: 🌾, is: grain, made_with: [wheat], aliases: [bulgur]}
+- {id: couscous,          name: Couscous,          emoji: 🌾, is: grain, made_with: [wheat_flour]}
+- {id: spaghetti,         name: Spaghetti,         emoji: 🍝, is: grain, made_with: [wheat_flour], aliases: [pasta]}
+- {id: macaroni,          name: Macaroni,          emoji: 🍝, is: grain, made_with: [wheat_flour], aliases: [mac, elbow pasta]}
+- {id: gluten_free_pasta, name: Gluten-free pasta, emoji: 🍝, is: grain, made_with: [rice, corn], aliases: [gf pasta]}
+- {id: egg_noodles,       name: Egg noodles,       emoji: 🍜, is: grain, made_with: [wheat_flour, egg], aliases: [noodles]}
+- {id: rice_noodles,      name: Rice noodles,      emoji: 🍜, is: grain, made_with: [rice]}
+- {id: bread,             name: Bread,             emoji: 🍞, is: baking, made_with: [wheat_flour, yeast], aliases: [toast, loaf, sourdough]}
+- {id: gluten_free_bread, name: Gluten-free bread, emoji: 🍞, is: baking, made_with: [gluten_free_flour, yeast], aliases: [gf bread]}
+- {id: pita,              name: Pita bread,        emoji: 🫓, is: baking, made_with: [wheat_flour, yeast], aliases: [pita]}
+- {id: tortilla,          name: Flour tortilla,    emoji: 🫓, is: baking, made_with: [wheat_flour], aliases: [tortillas, wrap, wraps]}
+- {id: corn_tortilla,     name: Corn tortilla,     emoji: 🌮, is: baking, made_with: [corn], aliases: [taco shells]}
+- {id: tortilla_chips,    name: Tortilla chips,    emoji: 🌮, is: baking, made_with: [corn, vegetable_oil], aliases: [nachos, chips]}
+- {id: croutons,          name: Croutons,          emoji: 🍞, is: baking, made_with: [bread, olive_oil]}
+- {id: granola,           name: Granola,           emoji: 🥣, is: grain, made_with: [oats, honey, almonds]}
+- {id: yeast,             name: Yeast,             emoji: 🧫, is: baking}
+- {id: baking_powder,     name: Baking powder,     emoji: 🧁, is: baking}
+- {id: baking_soda,       name: Baking soda,       emoji: 🧁, is: baking, aliases: [bicarbonate of soda]}
+- {id: cocoa,             name: Cocoa powder,      emoji: 🍫, is: baking, aliases: [cocoa]}
+
+# --- dairy & eggs
+- {id: milk,          name: Milk,          emoji: 🥛, is: dairy, aliases: [cow's milk, whole milk]}
+- {id: butter,        name: Butter,        emoji: 🧈, is: dairy}
+- {id: cream,         name: Cream,         emoji: 🥛, is: dairy, aliases: [heavy cream, double cream]}
+- {id: yogurt,        name: Yogurt,        emoji: 🥛, is: dairy, aliases: [yoghurt, curd, dahi]}
+- {id: sour_cream,    name: Sour cream,    emoji: 🥛, is: dairy}
+- {id: ghee,          name: Ghee,          emoji: 🧈, is: dairy, made_with: [butter]}
+- {id: cheddar,       name: Cheddar,       emoji: 🧀, is: dairy, aliases: [cheese]}
+- {id: mozzarella,    name: Mozzarella,    emoji: 🧀, is: dairy}
+- {id: parmesan,      name: Parmesan,      emoji: 🧀, is: dairy, made_with: [animal_rennet], aliases: [parmigiano]}
+- {id: feta,          name: Feta,          emoji: 🧀, is: dairy}
+- {id: paneer,        name: Paneer,        emoji: 🧀, is: dairy}
+- {id: animal_rennet, name: Animal rennet, emoji: 🐄, is: by-product, aliases: [rennet]}
+- {id: egg,           name: Eggs,          emoji: 🥚, is: eggs, aliases: [eggs]}
+- {id: mayonnaise,    name: Mayonnaise,    emoji: 🫙, is: condiment, made_with: [egg, vegetable_oil], aliases: [mayo]}
+
+# --- plant-based alternatives
+- {id: oat_milk,          name: Oat milk,          emoji: 🥛, is: drink, made_with: [oats]}
+- {id: almond_milk,       name: Almond milk,       emoji: 🥛, is: drink, made_with: [almonds]}
+- {id: soy_milk,          name: Soy milk,          emoji: 🥛, is: drink, made_with: [soybeans]}
+- {id: coconut_milk,      name: Coconut milk,      emoji: 🥥, is: fruit, made_with: [coconut]}
+- {id: coconut_yogurt,    name: Coconut yogurt,    emoji: 🥥, is: fruit, made_with: [coconut]}
+- {id: vegan_butter,      name: Vegan butter,      emoji: 🧈, is: oil, made_with: [vegetable_oil], aliases: [margarine, plant butter]}
+- {id: vegan_cheese,      name: Vegan cheese,      emoji: 🧀, is: condiment, made_with: [cashews, coconut_oil], aliases: [plant cheese]}
+- {id: nutritional_yeast, name: Nutritional yeast, emoji: 🧀, is: condiment, aliases: [nooch]}
+- {id: flax_egg,          name: Flax egg,          emoji: 🌱, is: baking, made_with: [flaxseed]}
+- {id: vegan_mayo,        name: Vegan mayo,        emoji: 🫙, is: condiment, made_with: [soy_milk, vegetable_oil]}
+- {id: tofu,              name: Tofu,              emoji: 🧊, is: legume, made_with: [soybeans], aliases: [bean curd]}
+
+# --- meat & seafood
+- {id: chicken,       name: Chicken,       emoji: 🍗, is: poultry, aliases: [chicken breast, chicken thighs]}
+- {id: ground_turkey, name: Ground turkey, emoji: 🦃, is: poultry, aliases: [turkey mince]}
+- {id: turkey_bacon,  name: Turkey bacon,  emoji: 🥓, is: poultry}
+- {id: beef,          name: Beef,          emoji: 🥩, is: red-meat, aliases: [steak]}
+- {id: ground_beef,   name: Ground beef,   emoji: 🥩, is: red-meat, aliases: [mince, minced beef, keema]}
+- {id: bacon,         name: Bacon,         emoji: 🥓, is: pork, aliases: [pancetta]}
+- {id: lard,          name: Lard,          emoji: 🐖, is: pork}
+- {id: salmon,        name: Salmon,        emoji: 🐟, is: fin-fish}
+- {id: white_fish,    name: White fish,    emoji: 🐟, is: fin-fish, aliases: [cod, haddock, fish]}
+- {id: anchovy,       name: Anchovies,     emoji: 🐟, is: fin-fish, aliases: [anchovy]}
+- {id: bonito_flakes, name: Bonito flakes, emoji: 🐟, is: fin-fish}
+- {id: shrimp,        name: Shrimp,        emoji: 🦐, is: shellfish, aliases: [prawns]}
+- {id: oysters,       name: Oysters,       emoji: 🦪, is: shellfish}
+
+# --- sauces, pastes, stocks (the compound ingredients)
+- {id: pesto,              name: Pesto,              emoji: 🌿, is: condiment, made_with: [basil, pine_nuts, parmesan, olive_oil, garlic]}
+- {id: nut_free_pesto,     name: Nut-free vegan pesto, emoji: 🌿, is: condiment, made_with: [basil, sunflower_seeds, nutritional_yeast, olive_oil, garlic]}
+- {id: soy_sauce,          name: Soy sauce,          emoji: 🫙, is: condiment, made_with: [soybeans, wheat]}
+- {id: tamari,             name: Tamari,             emoji: 🫙, is: condiment, made_with: [soybeans]}
+- {id: coconut_aminos,     name: Coconut aminos,     emoji: 🥥, is: condiment, made_with: [coconut]}
+- {id: fish_sauce,         name: Fish sauce,         emoji: 🫙, is: condiment, made_with: [anchovy]}
+- {id: oyster_sauce,       name: Oyster sauce,       emoji: 🫙, is: condiment, made_with: [oysters, soy_sauce]}
+- {id: caesar_dressing,    name: Caesar dressing,    emoji: 🥗, is: condiment, made_with: [anchovy, egg, parmesan, garlic, lemon]}
+- {id: shrimp_paste,       name: Shrimp paste,       emoji: 🦐, is: condiment, made_with: [shrimp]}
+- {id: green_curry_paste,  name: Green curry paste,  emoji: 🟢, is: condiment, made_with: [green_chili, lemongrass, garlic, shrimp_paste]}
+- {id: red_curry_paste,    name: Red curry paste,    emoji: 🔴, is: condiment, made_with: [chili_flakes, lemongrass, garlic, shrimp_paste]}
+- {id: vegan_curry_paste,  name: Vegan curry paste,  emoji: 🟢, is: condiment, made_with: [green_chili, lemongrass, garlic, ginger]}
+- {id: hummus,             name: Hummus,             emoji: 🫛, is: condiment, made_with: [chickpeas, tahini, lemon, garlic]}
+- {id: tahini,             name: Tahini,             emoji: ⚪, is: condiment, made_with: [sesame_seeds]}
+- {id: peanut_butter,      name: Peanut butter,      emoji: 🥜, is: condiment, made_with: [peanuts]}
+- {id: sunflower_butter,   name: Sunflower seed butter, emoji: 🌻, is: condiment, made_with: [sunflower_seeds], aliases: [sunbutter]}
+- {id: refried_beans,      name: Refried beans,      emoji: 🫘, is: legume, made_with: [pinto_beans, lard]}
+- {id: salsa,              name: Salsa,              emoji: 🍅, is: condiment, made_with: [tomato, onion, green_chili]}
+- {id: tomato_sauce,       name: Tomato sauce,       emoji: 🍅, is: condiment, made_with: [canned_tomatoes, garlic, olive_oil], aliases: [passata, marinara, pizza sauce]}
+- {id: miso,               name: Miso paste,         emoji: 🫙, is: condiment, made_with: [soybeans, rice], aliases: [miso]}
+- {id: dashi,              name: Dashi stock,        emoji: 🍲, is: condiment, made_with: [bonito_flakes, seaweed], aliases: [dashi]}
+- {id: chicken_stock,      name: Chicken stock,      emoji: 🍲, is: condiment, made_with: [chicken], aliases: [chicken broth, chicken cube]}
+- {id: vegetable_stock,    name: Vegetable stock,    emoji: 🍲, is: condiment, made_with: [carrot, onion, celery], aliases: [veg stock, vegetable broth, stock cube]}
+- {id: balsamic_vinegar,   name: Balsamic vinegar,   emoji: 🫙, is: condiment, aliases: [balsamic]}
+- {id: tamarind_paste,     name: Tamarind paste,     emoji: 🫙, is: condiment, aliases: [tamarind, imli]}
+- {id: beer,               name: Beer,               emoji: 🍺, is: alcohol, made_with: [barley]}
+- {id: white_wine,         name: White wine,         emoji: 🍷, is: alcohol, aliases: [wine]}
+- {id: sparkling_water,    name: Sparkling water,    emoji: 🫧, is: drink, aliases: [soda water]}
+
+# --- vegetables
+- {id: onion,           name: Onion,           emoji: 🧅, is: vegetable, aliases: [onions]}
+- {id: red_onion,       name: Red onion,       emoji: 🧅, is: vegetable}
+- {id: garlic,          name: Garlic,          emoji: 🧄, is: vegetable}
+- {id: ginger,          name: Ginger,          emoji: 🫚, is: vegetable}
+- {id: tomato,          name: Tomatoes,        emoji: 🍅, is: vegetable, aliases: [tomato]}
+- {id: cherry_tomatoes, name: Cherry tomatoes, emoji: 🍅, is: vegetable}
+- {id: canned_tomatoes, name: Canned tomatoes, emoji: 🥫, is: vegetable, aliases: [tinned tomatoes, chopped tomatoes]}
+- {id: carrot,          name: Carrots,         emoji: 🥕, is: vegetable, aliases: [carrot]}
+- {id: celery,          name: Celery,          emoji: 🥬, is: vegetable}
+- {id: potato,          name: Potatoes,        emoji: 🥔, is: vegetable, aliases: [potato, aloo]}
+- {id: sweet_potato,    name: Sweet potato,    emoji: 🍠, is: vegetable}
+- {id: spinach,         name: Spinach,         emoji: 🥬, is: vegetable, aliases: [palak]}
+- {id: broccoli,        name: Broccoli,        emoji: 🥦, is: vegetable}
+- {id: cauliflower,     name: Cauliflower,     emoji: 🥦, is: vegetable, aliases: [gobi]}
+- {id: bell_pepper,     name: Bell pepper,     emoji: 🫑, is: vegetable, aliases: [capsicum, peppers]}
+- {id: zucchini,        name: Zucchini,        emoji: 🥒, is: vegetable, aliases: [courgette]}
+- {id: mushrooms,       name: Mushrooms,       emoji: 🍄, is: vegetable, aliases: [mushroom]}
+- {id: cucumber,        name: Cucumber,        emoji: 🥒, is: vegetable}
+- {id: lettuce,         name: Lettuce,         emoji: 🥬, is: vegetable, aliases: [romaine]}
+- {id: peas,            name: Peas,            emoji: 🫛, is: vegetable, aliases: [green peas, matar]}
+- {id: bean_sprouts,    name: Bean sprouts,    emoji: 🌱, is: vegetable}
+- {id: spring_onion,    name: Spring onions,   emoji: 🧅, is: vegetable, aliases: [scallions, green onion]}
+- {id: green_chili,     name: Green chili,     emoji: 🌶️, is: vegetable, aliases: [chili, chilli, hari mirch]}
+- {id: avocado,         name: Avocado,         emoji: 🥑, is: fruit}
+- {id: olives,          name: Olives,          emoji: 🫒, is: fruit}
+- {id: lemongrass,      name: Lemongrass,      emoji: 🌿, is: herb-spice}
+- {id: seaweed,         name: Seaweed,         emoji: 🌿, is: vegetable, aliases: [kombu, nori]}
+
+# --- fruit
+- {id: lemon,   name: Lemon,   emoji: 🍋, is: fruit, aliases: [lemons]}
+- {id: lime,    name: Lime,    emoji: 🍋, is: fruit, aliases: [limes]}
+- {id: banana,  name: Bananas, emoji: 🍌, is: fruit, aliases: [banana]}
+- {id: berries, name: Berries, emoji: 🫐, is: fruit, aliases: [strawberries, blueberries]}
+- {id: coconut, name: Coconut, emoji: 🥥, is: fruit}
+
+# --- legumes, nuts, seeds
+- {id: chickpeas,    name: Chickpeas,    emoji: 🫘, is: legume, aliases: [garbanzo, chana]}
+- {id: kidney_beans, name: Kidney beans, emoji: 🫘, is: legume, aliases: [rajma]}
+- {id: black_beans,  name: Black beans,  emoji: 🫘, is: legume}
+- {id: pinto_beans,  name: Pinto beans,  emoji: 🫘, is: legume}
+- {id: red_lentils,  name: Red lentils,  emoji: 🫘, is: legume, aliases: [lentils, masoor dal, dal]}
+- {id: soybeans,     name: Soybeans,     emoji: 🫘, is: legume, contains: [soy], aliases: [soy]}
+- {id: peanuts,      name: Peanuts,      emoji: 🥜, is: legume, contains: [peanut], aliases: [peanut]}
+- {id: pine_nuts,    name: Pine nuts,    emoji: 🌰, is: tree-nut}
+- {id: almonds,      name: Almonds,      emoji: 🌰, is: tree-nut, aliases: [almond, badam]}
+- {id: cashews,      name: Cashews,      emoji: 🌰, is: tree-nut, aliases: [cashew, kaju]}
+- {id: walnuts,      name: Walnuts,      emoji: 🌰, is: tree-nut, aliases: [walnut]}
+- {id: sesame_seeds, name: Sesame seeds, emoji: ⚪, is: seed, contains: [sesame], aliases: [sesame]}
+- {id: sunflower_seeds, name: Sunflower seeds, emoji: 🌻, is: seed}
+- {id: flaxseed,     name: Flaxseed,     emoji: 🌱, is: seed, aliases: [linseed, flax]}
+
+# --- herbs & spices
+- {id: basil,        name: Basil,        emoji: 🌿, is: herb-spice}
+- {id: parsley,      name: Parsley,      emoji: 🌿, is: herb-spice}
+- {id: cilantro,     name: Cilantro,     emoji: 🌿, is: herb-spice, aliases: [coriander, dhania]}
+- {id: mint,         name: Mint,         emoji: 🌿, is: herb-spice, aliases: [pudina]}
+- {id: oregano,      name: Oregano,      emoji: 🌿, is: herb-spice}
+- {id: thyme,        name: Thyme,        emoji: 🌿, is: herb-spice}
+- {id: cumin,        name: Cumin,        emoji: 🟤, is: herb-spice, aliases: [zeera, jeera]}
+- {id: turmeric,     name: Turmeric,     emoji: 🟡, is: herb-spice, aliases: [haldi]}
+- {id: paprika,      name: Paprika,      emoji: 🔴, is: herb-spice}
+- {id: chili_powder, name: Chili powder, emoji: 🌶️, is: herb-spice, aliases: [red chili powder, lal mirch]}
+- {id: chili_flakes, name: Chili flakes, emoji: 🌶️, is: herb-spice}
+- {id: cinnamon,     name: Cinnamon,     emoji: 🟤, is: herb-spice}
+- {id: garam_masala, name: Garam masala, emoji: 🟤, is: herb-spice}
+
+# --- oils & sweeteners
+- {id: olive_oil,     name: Olive oil,     emoji: 🫒, is: oil}
+- {id: vegetable_oil, name: Vegetable oil, emoji: 🛢️, is: oil, aliases: [oil, cooking oil, canola oil, sunflower oil]}
+- {id: sesame_oil,    name: Sesame oil,    emoji: 🛢️, is: oil, made_with: [sesame_seeds]}
+- {id: coconut_oil,   name: Coconut oil,   emoji: 🥥, is: oil, made_with: [coconut]}
+- {id: sugar,         name: Sugar,         emoji: 🍬, is: sweetener}
+- {id: honey,         name: Honey,         emoji: 🍯, is: bee-product}
+- {id: maple_syrup,   name: Maple syrup,   emoji: 🍁, is: sweetener}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pantry-graph": {
+      "command": "relate",
+      "args": ["serve", "--mcp", "stdio", "--database", "./data/pantry.rl", "--read-only"]
+    }
+  }
+}

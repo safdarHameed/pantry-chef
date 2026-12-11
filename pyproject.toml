@@ -1,0 +1,29 @@
+[project]
+name = "pantry-chef"
+version = "0.1.0"
+description = "Cook for everyone at the table: a Relate graph follows what every ingredient is made of to keep each guest safe."
+readme = "README.md"
+authors = [
+    { name = "Safdar Hameed" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fastapi>=0.167.0",
+    "pyyaml>=6.0.4",
+    "relate-db>=1.6.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+pantry-chef = "pantry_chef:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

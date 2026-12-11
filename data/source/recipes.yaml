@@ -1,0 +1,806 @@
+# Original recipes written for Pantry Chef.
+# `uses` are required ingredients; `optional` ones never block a dish.
+# Tags drive context-aware swaps (a flax egg only works in `baking`).
+
+- id: spaghetti_pesto
+  name: Spaghetti al Pesto
+  emoji: 🍝
+  cuisine: Italian
+  minutes: 20
+  serves: 2
+  tags: [pasta, savory, quick]
+  uses: {spaghetti: 200 g, pesto: 4 tbsp}
+  optional: {parmesan: to serve, cherry_tomatoes: a handful}
+  steps:
+    - Boil the spaghetti in well-salted water until al dente.
+    - Save a splash of pasta water, then drain.
+    - Toss the pasta with the pesto and a little pasta water until glossy.
+    - Top with halved cherry tomatoes and parmesan if you like.
+
+- id: carbonara
+  name: Spaghetti Carbonara
+  emoji: 🍝
+  cuisine: Italian
+  minutes: 25
+  serves: 2
+  tags: [pasta, savory]
+  uses: {spaghetti: 200 g, egg: 2, parmesan: 50 g, bacon: 100 g}
+  steps:
+    - Crisp the bacon in a pan; turn off the heat.
+    - Whisk the eggs with grated parmesan and lots of black pepper.
+    - Toss the hot drained pasta with the bacon, then the egg mix, off the heat.
+    - Loosen with pasta water until silky.
+
+- id: tomato_basil_soup
+  name: Tomato & Basil Soup
+  emoji: 🍅
+  cuisine: Italian
+  minutes: 30
+  serves: 4
+  tags: [soup, savory]
+  uses: {canned_tomatoes: 2 cans, onion: 1, garlic: 2 cloves, vegetable_stock: 500 ml, olive_oil: 2 tbsp, basil: a bunch}
+  optional: {cream: 4 tbsp}
+  steps:
+    - Soften the onion and garlic in olive oil.
+    - Add tomatoes and stock; simmer 15 minutes.
+    - Add basil and blend until smooth.
+    - Swirl in cream to serve.
+
+- id: minestrone
+  name: Minestrone
+  emoji: 🥣
+  cuisine: Italian
+  minutes: 40
+  serves: 4
+  tags: [soup, savory]
+  uses: {onion: 1, carrot: 2, celery: 2 sticks, canned_tomatoes: 1 can, vegetable_stock: 1 l, kidney_beans: 1 can, macaroni: 80 g}
+  optional: {zucchini: 1, parmesan: to serve}
+  steps:
+    - Soften chopped onion, carrot and celery in a little oil.
+    - Add tomatoes, stock and beans; simmer 15 minutes.
+    - Add the pasta (and zucchini) and cook until tender.
+
+- id: caprese_salad
+  name: Caprese Salad
+  emoji: 🥗
+  cuisine: Italian
+  minutes: 10
+  serves: 2
+  tags: [salad, savory, quick]
+  uses: {tomato: 3, mozzarella: 1 ball, basil: a handful, olive_oil: 2 tbsp}
+  optional: {balsamic_vinegar: a drizzle}
+  steps:
+    - Slice the tomatoes and mozzarella.
+    - Layer with basil leaves, then season.
+    - Drizzle with olive oil (and balsamic).
+
+- id: mushroom_risotto
+  name: Mushroom Risotto
+  emoji: 🍄
+  cuisine: Italian
+  minutes: 40
+  serves: 3
+  tags: [rice, savory]
+  uses: {arborio_rice: 250 g, mushrooms: 250 g, onion: 1, vegetable_stock: 1 l, butter: 30 g, parmesan: 40 g}
+  optional: {white_wine: 100 ml}
+  steps:
+    - Brown the mushrooms; set aside.
+    - Soften the onion, toast the rice, add the wine.
+    - Add hot stock a ladle at a time, stirring, for about 18 minutes.
+    - Stir in the mushrooms, butter and parmesan.
+
+- id: caesar_salad
+  name: Chicken Caesar Salad
+  emoji: 🥗
+  cuisine: American
+  minutes: 20
+  serves: 2
+  tags: [salad, savory]
+  uses: {lettuce: 1 head, chicken: 2 breasts, caesar_dressing: 4 tbsp, croutons: a handful}
+  optional: {parmesan: shaved}
+  steps:
+    - Season and pan-fry the chicken; slice.
+    - Toss the lettuce with the dressing.
+    - Top with chicken, croutons and parmesan.
+
+- id: bruschetta
+  name: Tomato Bruschetta
+  emoji: 🍞
+  cuisine: Italian
+  minutes: 15
+  serves: 4
+  tags: [snack, savory, quick]
+  uses: {bread: 4 slices, tomato: 3, garlic: 1 clove, basil: a handful, olive_oil: 2 tbsp}
+  optional: {balsamic_vinegar: a drizzle}
+  steps:
+    - Toast the bread and rub with a cut garlic clove.
+    - Mix chopped tomatoes with basil, oil and salt.
+    - Pile onto the toast.
+
+- id: chicken_fried_rice
+  name: Chicken Fried Rice
+  emoji: 🍳
+  cuisine: Chinese
+  minutes: 20
+  serves: 2
+  tags: [rice, stir-fry, savory, quick]
+  uses: {rice: 2 cups cooked, egg: 2, chicken: 200 g, peas: 1/2 cup, soy_sauce: 2 tbsp, vegetable_oil: 2 tbsp}
+  optional: {spring_onion: 2}
+  steps:
+    - Stir-fry the diced chicken in hot oil until cooked.
+    - Push aside, scramble the eggs, then add the rice and peas.
+    - Season with soy sauce and toss until hot; top with spring onion.
+
+- id: veg_fried_rice
+  name: Veggie Fried Rice
+  emoji: 🍚
+  cuisine: Chinese
+  minutes: 15
+  serves: 2
+  tags: [rice, stir-fry, savory, quick]
+  uses: {rice: 2 cups cooked, peas: 1/2 cup, carrot: 1, soy_sauce: 2 tbsp, garlic: 2 cloves, vegetable_oil: 2 tbsp}
+  optional: {sesame_oil: 1 tsp, spring_onion: 2, egg: 1}
+  steps:
+    - Fry garlic and diced carrot in hot oil.
+    - Add the rice and peas; stir-fry until hot.
+    - Season with soy sauce and finish with sesame oil.
+
+- id: pad_thai
+  name: Pad Thai
+  emoji: 🍜
+  cuisine: Thai
+  minutes: 30
+  serves: 2
+  tags: [stir-fry, savory]
+  uses: {rice_noodles: 200 g, shrimp: 200 g, egg: 2, fish_sauce: 2 tbsp, tamarind_paste: 2 tbsp, bean_sprouts: a handful, peanuts: 3 tbsp, lime: 1}
+  optional: {spring_onion: 2}
+  steps:
+    - Soak the noodles until pliable.
+    - Stir-fry the shrimp, push aside and scramble the eggs.
+    - Add noodles, tamarind and fish sauce; toss.
+    - Finish with bean sprouts, crushed peanuts and lime.
+
+- id: green_curry
+  name: Thai Green Chicken Curry
+  emoji: 🍛
+  cuisine: Thai
+  minutes: 30
+  serves: 3
+  tags: [curry, savory]
+  uses: {chicken: 400 g, coconut_milk: 1 can, green_curry_paste: 3 tbsp, bell_pepper: 1, rice: to serve}
+  optional: {basil: a handful, lime: 1}
+  steps:
+    - Fry the curry paste in a splash of coconut milk until fragrant.
+    - Add the chicken and the rest of the coconut milk; simmer 15 minutes.
+    - Add sliced pepper for the last 5 minutes. Serve with rice and basil.
+
+- id: red_veggie_curry
+  name: Thai Red Veggie Curry
+  emoji: 🍛
+  cuisine: Thai
+  minutes: 35
+  serves: 3
+  tags: [curry, savory]
+  uses: {coconut_milk: 1 can, red_curry_paste: 3 tbsp, sweet_potato: 1, chickpeas: 1 can, spinach: 2 handfuls, rice: to serve}
+  optional: {lime: 1}
+  steps:
+    - Fry the curry paste, then add coconut milk and cubed sweet potato.
+    - Simmer 15 minutes, add chickpeas, then wilt in the spinach.
+    - Serve with rice and a squeeze of lime.
+
+- id: teriyaki_salmon
+  name: Teriyaki Salmon
+  emoji: 🐟
+  cuisine: Japanese
+  minutes: 20
+  serves: 2
+  tags: [savory, quick]
+  uses: {salmon: 2 fillets, soy_sauce: 3 tbsp, honey: 1 tbsp, garlic: 1 clove, ginger: 1 tsp, rice: to serve}
+  optional: {sesame_seeds: to garnish, spring_onion: 1}
+  steps:
+    - Mix soy sauce, honey, grated garlic and ginger.
+    - Sear the salmon, then pour in the sauce and let it bubble and glaze.
+    - Serve over rice with sesame seeds.
+
+- id: miso_soup
+  name: Miso Soup
+  emoji: 🍲
+  cuisine: Japanese
+  minutes: 10
+  serves: 2
+  tags: [soup, savory, quick]
+  uses: {dashi: 500 ml, miso: 2 tbsp, tofu: 150 g, seaweed: a small piece}
+  optional: {spring_onion: 1}
+  steps:
+    - Warm the dashi with the seaweed; don't boil.
+    - Whisk in the miso off the heat.
+    - Add cubed tofu and spring onion.
+
+- id: sesame_noodles
+  name: Cold Sesame Noodles
+  emoji: 🍜
+  cuisine: Chinese
+  minutes: 15
+  serves: 2
+  tags: [stir-fry, savory, quick]
+  uses: {egg_noodles: 200 g, tahini: 2 tbsp, soy_sauce: 2 tbsp, sesame_oil: 1 tbsp, garlic: 1 clove, cucumber: 1}
+  optional: {chili_flakes: a pinch}
+  steps:
+    - Cook the noodles, rinse in cold water.
+    - Whisk tahini, soy, sesame oil and grated garlic with a splash of water.
+    - Toss with the noodles and top with cucumber matchsticks.
+
+- id: tofu_stir_fry
+  name: Tofu & Broccoli Stir-Fry
+  emoji: 🥦
+  cuisine: Chinese
+  minutes: 20
+  serves: 2
+  tags: [stir-fry, savory, quick]
+  uses: {tofu: 300 g, broccoli: 1 head, bell_pepper: 1, soy_sauce: 3 tbsp, garlic: 2 cloves, ginger: 1 tsp, rice: to serve}
+  optional: {sesame_oil: 1 tsp}
+  steps:
+    - Press and cube the tofu; fry until golden.
+    - Stir-fry broccoli and pepper with garlic and ginger.
+    - Return the tofu, add soy sauce and toss. Serve with rice.
+
+- id: beef_broccoli
+  name: Beef & Broccoli
+  emoji: 🥩
+  cuisine: Chinese
+  minutes: 25
+  serves: 2
+  tags: [stir-fry, savory]
+  uses: {beef: 300 g, broccoli: 1 head, oyster_sauce: 3 tbsp, soy_sauce: 1 tbsp, garlic: 2 cloves, rice: to serve}
+  steps:
+    - Sear thin slices of beef in a very hot pan; set aside.
+    - Stir-fry the broccoli and garlic with a splash of water.
+    - Return the beef, add the sauces, toss and serve with rice.
+
+- id: chicken_satay
+  name: Chicken Satay
+  emoji: 🍢
+  cuisine: Indonesian
+  minutes: 30
+  serves: 3
+  tags: [savory]
+  uses: {chicken: 400 g, peanut_butter: 4 tbsp, soy_sauce: 2 tbsp, coconut_milk: 1/2 can, lime: 1, garlic: 1 clove}
+  steps:
+    - Marinate the chicken strips in soy sauce and garlic.
+    - Grill or pan-fry on skewers.
+    - Warm peanut butter with coconut milk and lime for the sauce.
+
+- id: chana_masala
+  name: Chana Masala
+  emoji: 🍛
+  cuisine: Pakistani & Indian
+  minutes: 30
+  serves: 3
+  tags: [curry, savory]
+  uses: {chickpeas: 2 cans, onion: 1, canned_tomatoes: 1 can, garlic: 3 cloves, ginger: 1 tbsp, garam_masala: 2 tsp, cumin: 1 tsp, vegetable_oil: 2 tbsp}
+  optional: {cilantro: a handful, rice: to serve}
+  steps:
+    - Fry cumin seeds, then the onion until golden.
+    - Add garlic, ginger and garam masala, then the tomatoes; cook down.
+    - Add chickpeas and simmer 15 minutes. Finish with cilantro.
+
+- id: dal_tadka
+  name: Dal Tadka
+  emoji: 🥣
+  cuisine: Pakistani & Indian
+  minutes: 35
+  serves: 4
+  tags: [curry, soup, savory]
+  uses: {red_lentils: 1 cup, turmeric: 1/2 tsp, onion: 1, garlic: 3 cloves, tomato: 1, cumin: 1 tsp, ghee: 2 tbsp}
+  optional: {cilantro: a handful, green_chili: 1}
+  steps:
+    - Simmer the lentils with turmeric and water until soft.
+    - Fry cumin, onion, garlic and tomato in ghee for the tadka.
+    - Pour the tadka over the dal and stir.
+
+- id: chicken_karahi
+  name: Chicken Karahi
+  emoji: 🍲
+  cuisine: Pakistani & Indian
+  minutes: 40
+  serves: 4
+  tags: [curry, savory]
+  uses: {chicken: 750 g, tomato: 4, ginger: 1 tbsp, garlic: 4 cloves, green_chili: 3, vegetable_oil: 4 tbsp, garam_masala: 1 tsp}
+  optional: {yogurt: 3 tbsp, cilantro: a handful}
+  steps:
+    - Brown the chicken in hot oil with garlic and ginger.
+    - Add chopped tomatoes and cook on high until they break down.
+    - Add green chilies, garam masala (and yogurt); cook until the oil separates.
+
+- id: aloo_gobi
+  name: Aloo Gobi
+  emoji: 🥔
+  cuisine: Pakistani & Indian
+  minutes: 30
+  serves: 3
+  tags: [curry, savory]
+  uses: {potato: 2, cauliflower: 1/2 head, onion: 1, turmeric: 1 tsp, cumin: 1 tsp, tomato: 1, vegetable_oil: 3 tbsp}
+  optional: {cilantro: a handful}
+  steps:
+    - Fry cumin and onion, then add turmeric and tomato.
+    - Add potato and cauliflower; cover and cook on low until tender.
+    - Finish with cilantro.
+
+- id: palak_paneer
+  name: Palak Paneer
+  emoji: 🥬
+  cuisine: Pakistani & Indian
+  minutes: 35
+  serves: 3
+  tags: [curry, savory]
+  uses: {spinach: 400 g, paneer: 250 g, onion: 1, garlic: 2 cloves, ginger: 1 tsp, garam_masala: 1 tsp}
+  optional: {cream: 2 tbsp}
+  steps:
+    - Blanch the spinach and blend smooth.
+    - Fry onion, garlic, ginger and garam masala; add the spinach.
+    - Add cubed paneer and simmer 5 minutes; swirl in cream.
+
+- id: chicken_biryani
+  name: Chicken Biryani
+  emoji: 🍛
+  cuisine: Pakistani & Indian
+  minutes: 75
+  serves: 5
+  tags: [rice, curry, savory]
+  uses: {basmati_rice: 2 cups, chicken: 750 g, yogurt: 1 cup, onion: 3, garam_masala: 2 tsp, ginger: 1 tbsp, garlic: 4 cloves, vegetable_oil: 4 tbsp}
+  optional: {mint: a handful, cilantro: a handful}
+  steps:
+    - Marinate chicken in yogurt, garlic, ginger and garam masala.
+    - Fry the onions until deep golden; cook the chicken with half of them.
+    - Par-boil the rice, layer it over the chicken with herbs and onions.
+    - Cover tightly and steam on low for 25 minutes.
+
+- id: butter_chicken
+  name: Butter Chicken
+  emoji: 🍛
+  cuisine: Pakistani & Indian
+  minutes: 45
+  serves: 4
+  tags: [curry, savory]
+  uses: {chicken: 600 g, butter: 40 g, canned_tomatoes: 1 can, cream: 100 ml, garam_masala: 2 tsp, garlic: 3 cloves, ginger: 1 tbsp, cashews: 2 tbsp}
+  optional: {rice: to serve}
+  steps:
+    - Brown the chicken pieces; set aside.
+    - Melt butter, cook garlic, ginger and spices, add tomatoes and cashews; blend.
+    - Return the chicken, add cream and simmer 10 minutes.
+
+- id: paneer_tikka
+  name: Paneer Tikka
+  emoji: 🍢
+  cuisine: Pakistani & Indian
+  minutes: 30
+  serves: 3
+  tags: [savory]
+  uses: {paneer: 300 g, yogurt: 1/2 cup, bell_pepper: 1, onion: 1, garam_masala: 2 tsp, lemon: 1}
+  steps:
+    - Mix yogurt, garam masala and lemon juice.
+    - Coat paneer, pepper and onion chunks; thread onto skewers.
+    - Grill or bake hot until charred at the edges.
+
+- id: hummus_plate
+  name: Hummus & Veggie Plate
+  emoji: 🫛
+  cuisine: Middle Eastern
+  minutes: 10
+  serves: 2
+  tags: [snack, savory, quick]
+  uses: {hummus: 1 tub, cucumber: 1, carrot: 2, pita: 2}
+  optional: {olive_oil: a drizzle, paprika: a pinch}
+  steps:
+    - Spoon hummus into a bowl; drizzle with oil and paprika.
+    - Cut the vegetables into sticks and warm the pita.
+
+- id: shakshuka
+  name: Shakshuka
+  emoji: 🍳
+  cuisine: Middle Eastern
+  minutes: 30
+  serves: 2
+  tags: [breakfast, savory]
+  uses: {egg: 4, canned_tomatoes: 1 can, bell_pepper: 1, onion: 1, garlic: 2 cloves, cumin: 1 tsp, paprika: 1 tsp}
+  optional: {bread: to serve, parsley: a handful}
+  steps:
+    - Soften onion and pepper; add garlic and spices.
+    - Add tomatoes and simmer until thick.
+    - Make wells, crack in the eggs, cover and cook until just set.
+
+- id: falafel_wrap
+  name: Falafel Wraps
+  emoji: 🌯
+  cuisine: Middle Eastern
+  minutes: 35
+  serves: 3
+  tags: [wrap, savory]
+  uses: {chickpeas: 1 can, onion: 1/2, garlic: 2 cloves, parsley: a bunch, cumin: 1 tsp, wheat_flour: 2 tbsp, pita: 3, tahini: 3 tbsp, lettuce: a few leaves}
+  steps:
+    - Blitz chickpeas, onion, garlic, parsley, cumin and flour; shape into balls.
+    - Shallow-fry until crisp.
+    - Wrap in pita with lettuce and thinned tahini.
+
+- id: lentil_soup
+  name: Red Lentil Soup
+  emoji: 🥣
+  cuisine: Middle Eastern
+  minutes: 30
+  serves: 4
+  tags: [soup, savory]
+  uses: {red_lentils: 1 cup, onion: 1, carrot: 1, cumin: 1 tsp, vegetable_stock: 1 l, lemon: 1}
+  steps:
+    - Soften onion and carrot; add cumin.
+    - Add lentils and stock; simmer 20 minutes.
+    - Blend and finish with lemon juice.
+
+- id: tabbouleh
+  name: Tabbouleh
+  emoji: 🥗
+  cuisine: Middle Eastern
+  minutes: 25
+  serves: 4
+  tags: [salad, savory]
+  uses: {bulgur: 1/2 cup, parsley: 2 bunches, tomato: 2, cucumber: 1, lemon: 2, olive_oil: 3 tbsp}
+  optional: {mint: a handful}
+  steps:
+    - Soak the bulgur in boiling water for 15 minutes; drain.
+    - Finely chop the herbs, tomato and cucumber.
+    - Mix everything with lemon juice and olive oil.
+
+- id: bean_burrito
+  name: Bean & Rice Burritos
+  emoji: 🌯
+  cuisine: Mexican
+  minutes: 20
+  serves: 2
+  tags: [wrap, savory, quick]
+  uses: {tortilla: 2, refried_beans: 1 can, rice: 1 cup cooked, salsa: 4 tbsp}
+  optional: {cheddar: grated, sour_cream: 2 tbsp}
+  steps:
+    - Warm the refried beans and rice.
+    - Fill the tortillas with beans, rice, salsa and cheese.
+    - Roll up and toast seam-side down in a dry pan.
+
+- id: chicken_quesadilla
+  name: Chicken Quesadillas
+  emoji: 🫓
+  cuisine: Mexican
+  minutes: 20
+  serves: 2
+  tags: [wrap, savory, quick]
+  uses: {tortilla: 4, chicken: 200 g, cheddar: 100 g, bell_pepper: 1, onion: 1/2}
+  optional: {sour_cream: to serve, salsa: to serve}
+  steps:
+    - Cook sliced chicken, pepper and onion.
+    - Layer onto a tortilla with cheese; top with another tortilla.
+    - Toast on both sides until the cheese melts.
+
+- id: veggie_tacos
+  name: Black Bean Tacos
+  emoji: 🌮
+  cuisine: Mexican
+  minutes: 15
+  serves: 2
+  tags: [wrap, savory, quick]
+  uses: {corn_tortilla: 6, black_beans: 1 can, avocado: 1, tomato: 1, onion: 1/2, lime: 1}
+  optional: {cilantro: a handful}
+  steps:
+    - Warm the beans with a pinch of cumin and salt.
+    - Mash avocado with lime; dice tomato and onion.
+    - Fill warm tortillas and top with cilantro.
+
+- id: chili_con_carne
+  name: Chili con Carne
+  emoji: 🌶️
+  cuisine: Mexican
+  minutes: 50
+  serves: 4
+  tags: [savory]
+  uses: {ground_beef: 500 g, kidney_beans: 1 can, canned_tomatoes: 1 can, onion: 1, garlic: 2 cloves, chili_powder: 2 tsp, cumin: 1 tsp}
+  optional: {rice: to serve, sour_cream: to serve}
+  steps:
+    - Brown the beef with onion and garlic.
+    - Add spices, tomatoes and beans.
+    - Simmer 30 minutes until thick.
+
+- id: guacamole
+  name: Guacamole & Chips
+  emoji: 🥑
+  cuisine: Mexican
+  minutes: 10
+  serves: 3
+  tags: [snack, savory, quick]
+  uses: {avocado: 2, lime: 1, red_onion: 1/4, tomato: 1, tortilla_chips: 1 bag}
+  optional: {cilantro: a handful, green_chili: 1}
+  steps:
+    - Mash the avocados with lime juice and salt.
+    - Fold in finely chopped onion, tomato, chili and cilantro.
+    - Serve with chips.
+
+- id: pancakes
+  name: Fluffy Pancakes
+  emoji: 🥞
+  cuisine: American
+  minutes: 20
+  serves: 3
+  tags: [breakfast, baking, sweet]
+  uses: {wheat_flour: 1 cup, milk: 1 cup, egg: 1, butter: 2 tbsp, sugar: 1 tbsp, baking_powder: 2 tsp}
+  optional: {maple_syrup: to serve, berries: to serve}
+  steps:
+    - Whisk the dry ingredients; whisk milk, egg and melted butter.
+    - Combine until just mixed (a few lumps are fine).
+    - Cook ladlefuls on a hot pan until bubbles form; flip.
+
+- id: banana_oat_pancakes
+  name: Banana Oat Pancakes
+  emoji: 🥞
+  cuisine: American
+  minutes: 15
+  serves: 2
+  tags: [breakfast, baking, sweet, quick]
+  uses: {banana: 2, oats: 1 cup, egg: 2}
+  optional: {maple_syrup: to serve, cinnamon: a pinch}
+  steps:
+    - Blend banana, oats and eggs into a batter.
+    - Cook small pancakes on a lightly oiled pan.
+    - Serve with maple syrup.
+
+- id: french_toast
+  name: French Toast
+  emoji: 🍞
+  cuisine: French
+  minutes: 15
+  serves: 2
+  tags: [breakfast, sweet, quick]
+  uses: {bread: 4 slices, egg: 2, milk: 1/2 cup, butter: 1 tbsp, cinnamon: 1/2 tsp}
+  optional: {maple_syrup: to serve, berries: to serve}
+  steps:
+    - Whisk eggs, milk and cinnamon.
+    - Soak the bread briefly on both sides.
+    - Fry in butter until golden.
+
+- id: grilled_cheese
+  name: Grilled Cheese Sandwich
+  emoji: 🥪
+  cuisine: American
+  minutes: 10
+  serves: 1
+  tags: [snack, savory, quick]
+  uses: {bread: 2 slices, cheddar: 60 g, butter: 1 tbsp}
+  steps:
+    - Butter the outside of the bread.
+    - Fill with cheese and cook in a pan over medium heat.
+    - Flip once golden; cook until the cheese melts.
+
+- id: mac_and_cheese
+  name: Mac & Cheese
+  emoji: 🧀
+  cuisine: American
+  minutes: 25
+  serves: 3
+  tags: [pasta, savory]
+  uses: {macaroni: 250 g, cheddar: 150 g, milk: 2 cups, butter: 2 tbsp, wheat_flour: 2 tbsp}
+  steps:
+    - Cook the macaroni.
+    - Melt butter, stir in flour, then whisk in milk until thick.
+    - Melt in the cheese and fold through the pasta.
+
+- id: chicken_mayo_sandwich
+  name: Chicken Mayo Sandwich
+  emoji: 🥪
+  cuisine: British
+  minutes: 10
+  serves: 2
+  tags: [snack, savory, quick]
+  uses: {bread: 4 slices, chicken: 150 g cooked, mayonnaise: 3 tbsp, lettuce: a few leaves}
+  optional: {tomato: 1}
+  steps:
+    - Shred the chicken and mix with mayonnaise and pepper.
+    - Fill the bread with chicken, lettuce and tomato.
+
+- id: fish_and_chips
+  name: Beer-Battered Fish & Chips
+  emoji: 🐟
+  cuisine: British
+  minutes: 45
+  serves: 2
+  tags: [savory]
+  uses: {white_fish: 2 fillets, wheat_flour: 1 cup, beer: 1 cup, potato: 3, vegetable_oil: for frying}
+  optional: {lemon: wedges}
+  steps:
+    - Cut the potatoes into chips; fry once, rest, then fry again until crisp.
+    - Whisk flour and cold beer into a batter.
+    - Dip the fish and fry until golden.
+
+- id: greek_salad
+  name: Greek Salad
+  emoji: 🥗
+  cuisine: Greek
+  minutes: 10
+  serves: 2
+  tags: [salad, savory, quick]
+  uses: {tomato: 3, cucumber: 1, red_onion: 1/2, feta: 100 g, olives: a handful, olive_oil: 3 tbsp}
+  optional: {oregano: a pinch}
+  steps:
+    - Chop tomatoes and cucumber into chunks; slice the onion.
+    - Top with olives and a slab of feta.
+    - Dress with olive oil and oregano.
+
+- id: omelette
+  name: Spinach & Cheese Omelette
+  emoji: 🍳
+  cuisine: French
+  minutes: 10
+  serves: 1
+  tags: [breakfast, savory, scramble, quick]
+  uses: {egg: 3, butter: 1 tsp, spinach: a handful}
+  optional: {cheddar: 30 g, mushrooms: a few}
+  steps:
+    - Wilt the spinach (and mushrooms) in butter.
+    - Pour in beaten eggs; stir gently, then let set.
+    - Add cheese, fold and serve.
+
+- id: avocado_toast
+  name: Avocado Toast
+  emoji: 🥑
+  cuisine: American
+  minutes: 10
+  serves: 1
+  tags: [breakfast, savory, quick]
+  uses: {bread: 2 slices, avocado: 1, lemon: 1/2}
+  optional: {chili_flakes: a pinch, egg: 1}
+  steps:
+    - Toast the bread.
+    - Mash avocado with lemon and salt; spread thickly.
+    - Top with chili flakes (and a fried egg).
+
+- id: couscous_salad
+  name: Roast Veg Couscous
+  emoji: 🥗
+  cuisine: Moroccan
+  minutes: 35
+  serves: 3
+  tags: [salad, savory]
+  uses: {couscous: 1 cup, zucchini: 1, bell_pepper: 1, red_onion: 1, chickpeas: 1 can, olive_oil: 3 tbsp, lemon: 1}
+  optional: {cumin: 1 tsp, mint: a handful}
+  steps:
+    - Roast the chopped vegetables with oil and cumin for 25 minutes.
+    - Pour boiling water over the couscous; cover for 5 minutes.
+    - Fluff and toss with the vegetables, chickpeas and lemon.
+
+- id: chicken_noodle_soup
+  name: Chicken Noodle Soup
+  emoji: 🍜
+  cuisine: American
+  minutes: 40
+  serves: 4
+  tags: [soup, savory]
+  uses: {chicken: 300 g, egg_noodles: 150 g, carrot: 2, celery: 2 sticks, onion: 1, chicken_stock: 1.5 l}
+  optional: {parsley: a handful}
+  steps:
+    - Simmer the chicken in the stock until cooked; shred it.
+    - Add the chopped vegetables and cook 10 minutes.
+    - Add the noodles and the chicken; cook until tender.
+
+- id: garden_veg_soup
+  name: Garden Vegetable Soup
+  emoji: 🥕
+  cuisine: British
+  minutes: 35
+  serves: 4
+  tags: [soup, savory]
+  uses: {chicken_stock: 1 l, carrot: 2, potato: 2, onion: 1, celery: 2 sticks, peas: 1/2 cup}
+  optional: {parsley: a handful}
+  steps:
+    - Soften the onion and celery.
+    - Add potatoes, carrots and stock; simmer 20 minutes.
+    - Add peas for the last 5 minutes.
+
+- id: overnight_oats
+  name: Overnight Oats
+  emoji: 🥣
+  cuisine: American
+  minutes: 5
+  serves: 1
+  tags: [breakfast, sweet, quick]
+  uses: {oats: 1/2 cup, milk: 1/2 cup, honey: 1 tsp}
+  optional: {banana: 1/2, berries: a handful, yogurt: 2 tbsp}
+  steps:
+    - Stir oats, milk and honey in a jar.
+    - Refrigerate overnight.
+    - Top with fruit in the morning.
+
+- id: yogurt_parfait
+  name: Yogurt & Granola Parfait
+  emoji: 🍨
+  cuisine: American
+  minutes: 5
+  serves: 1
+  tags: [breakfast, sweet, quick]
+  uses: {yogurt: 1 cup, granola: 1/2 cup, berries: a handful}
+  optional: {honey: a drizzle}
+  steps:
+    - Layer yogurt, granola and berries in a glass.
+    - Drizzle with honey.
+
+- id: mug_cake
+  name: Chocolate Mug Cake
+  emoji: 🍫
+  cuisine: American
+  minutes: 5
+  serves: 1
+  tags: [sweet, baking, quick]
+  uses: {wheat_flour: 4 tbsp, cocoa: 2 tbsp, sugar: 3 tbsp, milk: 3 tbsp, vegetable_oil: 2 tbsp, baking_powder: 1/4 tsp}
+  steps:
+    - Mix everything in a large mug until smooth.
+    - Microwave for 70-90 seconds.
+
+- id: banana_bread
+  name: Banana Bread
+  emoji: 🍌
+  cuisine: American
+  minutes: 70
+  serves: 8
+  tags: [sweet, baking]
+  uses: {banana: 3, wheat_flour: 2 cups, egg: 2, butter: 80 g, sugar: 1/2 cup, baking_soda: 1 tsp}
+  optional: {walnuts: 1/2 cup, cinnamon: 1 tsp}
+  steps:
+    - Mash the bananas; mix in melted butter, sugar and eggs.
+    - Fold in flour and baking soda (and walnuts).
+    - Bake at 175°C for about 55 minutes.
+
+- id: coconut_rice_beans
+  name: Coconut Rice & Beans
+  emoji: 🍚
+  cuisine: Caribbean
+  minutes: 30
+  serves: 4
+  tags: [rice, savory]
+  uses: {rice: 1.5 cups, kidney_beans: 1 can, coconut_milk: 1 can, spring_onion: 3, garlic: 2 cloves, thyme: a few sprigs}
+  steps:
+    - Soften garlic and spring onion.
+    - Add rice, coconut milk, beans, thyme and water to cover.
+    - Cover and cook on low for 20 minutes.
+
+- id: potato_curry
+  name: Potato & Pea Curry
+  emoji: 🥔
+  cuisine: Pakistani & Indian
+  minutes: 30
+  serves: 3
+  tags: [curry, savory]
+  uses: {potato: 3, peas: 1 cup, onion: 1, canned_tomatoes: 1 can, garam_masala: 1 tsp, turmeric: 1/2 tsp, vegetable_oil: 2 tbsp}
+  optional: {cilantro: a handful}
+  steps:
+    - Fry onion until soft; add spices and tomatoes.
+    - Add cubed potatoes and a splash of water; simmer covered 15 minutes.
+    - Add peas and cook 5 more minutes.
+
+- id: egg_curry
+  name: Anda Curry (Egg Curry)
+  emoji: 🥚
+  cuisine: Pakistani & Indian
+  minutes: 30
+  serves: 3
+  tags: [curry, savory]
+  uses: {egg: 6, onion: 2, tomato: 2, ginger: 1 tsp, garlic: 3 cloves, garam_masala: 1 tsp, turmeric: 1/2 tsp, vegetable_oil: 3 tbsp}
+  optional: {cilantro: a handful}
+  steps:
+    - Hard-boil and peel the eggs.
+    - Fry onions until golden; add garlic, ginger, spices and tomatoes.
+    - Simmer the masala, add the eggs and cook 5 minutes.
+
+- id: lemon_herb_quinoa
+  name: Lemon Herb Quinoa Bowl
+  emoji: 🥗
+  cuisine: Mediterranean
+  minutes: 25
+  serves: 2
+  tags: [salad, savory]
+  uses: {quinoa: 1 cup, chickpeas: 1 can, cucumber: 1, cherry_tomatoes: 1 cup, lemon: 1, olive_oil: 2 tbsp, parsley: a handful}
+  steps:
+    - Simmer the quinoa for 15 minutes; cool slightly.
+    - Toss with chickpeas, cucumber, tomatoes and parsley.
+    - Dress with lemon and olive oil.

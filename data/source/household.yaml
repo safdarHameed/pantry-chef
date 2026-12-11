@@ -1,0 +1,41 @@
+# The people you cook for, and what's in the kitchen right now.
+people:
+  - {id: me,    name: Me,    emoji: 🙂}
+  - {id: aisha, name: Aisha, emoji: 👩🏽, follows: [vegetarian], allergic_to: [tree-nut]}
+  - {id: omar,  name: Omar,  emoji: 👨🏻, follows: [halal]}
+  - {id: lena,  name: Lena,  emoji: 👩🏼, follows: [vegan]}
+  - {id: sam,   name: Sam,   emoji: 🧑🏾, follows: [gluten-free], dislikes: [mushrooms]}
+
+kitchen:
+  - rice
+  - spaghetti
+  - egg
+  - milk
+  - butter
+  - onion
+  - garlic
+  - ginger
+  - canned_tomatoes
+  - chicken
+  - cheddar
+  - bread
+  - olive_oil
+  - vegetable_oil
+  - soy_sauce
+  - pesto
+  - chickpeas
+  - spinach
+  - lemon
+  - cumin
+  - garam_masala
+  - potato
+  - carrot
+  - tortilla
+  - yogurt
+  - honey
+  - oats
+  - banana
+  - red_lentils
+  - turmeric
+  - wheat_flour
+  - sugar

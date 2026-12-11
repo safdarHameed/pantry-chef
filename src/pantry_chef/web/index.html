@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantry Chef · cook for everyone at the table</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥘</text></svg>">
+  <link rel="stylesheet" href="/static/app.css?v=4">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-view="cook">
+      <span class="logo">🥘</span>
+      <span class="brand-name">Pantry&nbsp;Chef</span>
+    </a>
+    <nav class="nav" role="tablist">
+      <button class="nav-btn active" data-view="cook" role="tab">Cook</button>
+      <button class="nav-btn" data-view="how" role="tab">How it works</button>
+    </nav>
+    <button class="relate-pill" id="relatePill" data-view="how" aria-describedby="relateTip">
+      <span class="pulse"></span> Powered by Relate
+      <span class="tip" id="relateTip" role="tooltip"></span>
+    </button>
+  </header>
+
+  <!-- ============================================================ COOK -->
+  <main id="view-cook" class="view">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow" id="greeting">Good evening</p>
+        <h1>Who's eating tonight?</h1>
+        <p class="sub">Tap to seat people at the table. Every dish is checked for each of them, right down to what's inside the sauces.</p>
+      </div>
+      <div class="seats" id="people" role="group" aria-label="People at the table"></div>
+      <div class="avoid" id="avoidLine"></div>
+    </section>
+
+    <div class="layout">
+      <aside class="pantry">
+        <div class="pantry-head">
+          <div>
+            <h2>🧺 Your pantry</h2>
+            <p class="hint" id="kitchenCount"></p>
+          </div>
+          <button class="link" id="clearKitchen">Clear</button>
+        </div>
+        <div class="search">
+          <svg class="search-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="ingSearch" type="text" placeholder="Add what you have… eggs, paneer, tofu" autocomplete="off" aria-label="Add an ingredient">
+          <div id="ingSuggest" class="suggest" hidden></div>
+        </div>
+        <p class="tiny">Tap ⏰ on anything you want to use up soon.</p>
+        <div id="kitchen" class="kitchen"></div>
+      </aside>
+
+      <section class="results">
+        <div class="results-head">
+          <div>
+            <h2 class="title">Tonight's menu</h2>
+            <p class="hint" id="tableLine"></p>
+          </div>
+          <div class="seg time" role="group" aria-label="Time limit">
+            <button class="seg-btn active" data-min="999">Any time</button>
+            <button class="seg-btn" data-min="15">15 min</button>
+            <button class="seg-btn" data-min="30">30 min</button>
+            <button class="seg-btn" data-min="45">45 min</button>
+          </div>
+        </div>
+        <div class="highlights" id="highlights"></div>
+        <div class="seg filters" id="filters" role="tablist"></div>
+        <div id="recipes" class="grid"></div>
+        <div id="empty" class="empty" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================ HOW IT WORKS -->
+  <main id="view-how" class="view" hidden>
+    <section class="how-hero">
+      <p class="eyebrow">How it works</p>
+      <h1>Ingredient lists hide things.<br><span class="grad">Graphs don't.</span></h1>
+      <p class="sub">Recipe apps filter on the words in the ingredient list. But pesto is made with pine nuts and parmesan,
+        soy sauce with wheat, Thai curry paste with shrimp. Pantry Chef keeps what every ingredient is made of in a
+        <b>Relate</b> graph and follows those links for each person at the table.</p>
+      <div class="demo-chain" aria-label="Example path">
+        <span class="node Recipe">🍝 Spaghetti al Pesto</span><span class="arrow">uses</span>
+        <span class="node Ingredient">🌿 Pesto</span><span class="arrow">made with</span>
+        <span class="node Ingredient">🌰 Pine nuts</span><span class="arrow">is a</span>
+        <span class="node Category">Tree nut</span><span class="arrow">allergic</span>
+        <span class="node Person">👩🏽 Aisha</span>
+      </div>
+    </section>
+
+    <section class="steps3">
+      <div class="step-card"><span class="num">1</span><b>Everything is connected</b><p>Recipes use ingredients, ingredients are made with other ingredients, and those belong to categories that carry allergens.</p></div>
+      <div class="step-card"><span class="num">2</span><b>One query per table</b><p>For everyone you seat, a single Cypher query walks every path to whatever they avoid, at any depth.</p></div>
+      <div class="step-card"><span class="num">3</span><b>Swap, don't discard</b><p>Unsafe ingredients get a safe swap that suits the dish, and you see the exact path behind every decision.</p></div>
+    </section>
+
+    <div id="whyStats" class="stats"></div>
+
+    <section class="panel">
+      <h2>Same recipes, same people: keyword filter vs. graph</h2>
+      <p class="hint">What a filter on the words in the ingredient list gets wrong for each person in the household.</p>
+      <div id="whyPeople" class="why-people"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Allergens hiding inside other ingredients</h2>
+      <p class="hint">Each row is a path the graph follows: ingredient → what it's made with → allergen.</p>
+      <div id="whyHidden" class="hidden-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <div>
+          <h2>Under the hood</h2>
+          <p class="hint">One single-file Relate store, <code id="storePath">data/pantry.rl</code>, committed to the repo.</p>
+        </div>
+        <button class="btn ghost small" id="resetData">↺ Reset demo data</button>
+      </div>
+      <div class="model">
+        <svg viewBox="0 0 860 300" class="model-svg" role="img" aria-label="Graph model">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <g class="edges">
+            <path d="M150,70 L330,70" marker-end="url(#ah)"/><text x="240" y="62">USES</text>
+            <path d="M440,95 C470,150 420,150 400,110" marker-end="url(#ah)"/><text x="455" y="150">MADE_WITH</text>
+            <path d="M440,70 L600,70" marker-end="url(#ah)"/><text x="520" y="62">IS_A</text>
+            <path d="M690,92 L690,190" marker-end="url(#ah)"/><text x="700" y="145">CONTAINS</text>
+            <path d="M405,95 L640,200" marker-end="url(#ah)"/><text x="470" y="195">CONTAINS</text>
+            <path d="M370,45 C390,0 330,0 350,45" marker-end="url(#ah)"/><text x="330" y="14">SWAP_FOR</text>
+            <path d="M150,230 L620,220" marker-end="url(#ah)"/><text x="330" y="218">ALLERGIC_TO</text>
+            <path d="M150,250 L330,260" marker-end="url(#ah)"/><text x="215" y="275">FOLLOWS</text>
+            <path d="M440,260 L620,235" marker-end="url(#ah)"/><text x="510" y="265">AVOIDS</text>
+            <path d="M440,255 C520,150 560,120 610,85" marker-end="url(#ah)"/>
+            <path d="M150,215 C230,170 300,130 350,94" marker-end="url(#ah)"/><text x="235" y="180">DISLIKES</text>
+            <path d="M150,128 C230,120 280,100 332,82" marker-end="url(#ah)"/><text x="215" y="130">STOCKS</text>
+          </g>
+          <g class="nodes">
+            <g class="n recipe"><rect x="40" y="48" width="110" height="44" rx="22"/><text x="95" y="75">Recipe</text></g>
+            <g class="n ing"><rect x="330" y="48" width="110" height="44" rx="22"/><text x="385" y="75">Ingredient</text></g>
+            <g class="n cat"><rect x="600" y="48" width="180" height="44" rx="22"/><text x="690" y="75">Category (IS_A tree)</text></g>
+            <g class="n alg"><rect x="620" y="195" width="140" height="44" rx="22"/><text x="690" y="222">Allergen</text></g>
+            <g class="n diet"><rect x="330" y="240" width="110" height="44" rx="22"/><text x="385" y="267">Diet</text></g>
+            <g class="n person"><rect x="40" y="205" width="110" height="44" rx="22"/><text x="95" y="232">Person</text></g>
+            <g class="n kitchen"><rect x="40" y="118" width="110" height="34" rx="17"/><text x="95" y="140">Kitchen</text></g>
+          </g>
+        </svg>
+      </div>
+      <div id="graphCounts" class="counts"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Ask the graph in Cypher</h2>
+      <p class="hint">Read-only: every query runs in a Relate transaction that is rolled back.</p>
+      <div class="samples" id="samples"></div>
+      <textarea id="cypher" spellcheck="false" rows="5" aria-label="Cypher query"></textarea>
+      <div class="row">
+        <button class="btn" id="runCypher">▶ Run query</button>
+        <span id="cypherInfo" class="muted small">⌘/Ctrl + Enter</span>
+      </div>
+      <div id="cypherOut" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================ OVERLAYS -->
+  <div id="drawer" class="drawer" hidden aria-modal="true" role="dialog">
+    <div class="backdrop" data-close></div>
+    <div class="drawer-panel" id="drawerPanel"></div>
+  </div>
+
+  <div id="modal" class="modal" hidden aria-modal="true" role="dialog">
+    <div class="backdrop" data-close></div>
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <button class="chat-fab" id="chatFab" aria-label="Ask Chef"><span class="fab-ico">✨</span><span>Ask Chef</span></button>
+  <section class="chat" id="chat" hidden aria-label="Ask Chef">
+    <header class="chat-head">
+      <div class="chat-id"><span class="chat-avatar">👩‍🍳</span>
+        <div><b>Chef</b> <span class="mode" id="chatMode"></span>
+          <div class="muted small">Answers come from the graph. Every lookup is shown.</div></div></div>
+      <button class="icon-btn" id="chatClose" aria-label="Close">✕</button>
+    </header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-suggest" id="chatSuggest"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" type="text" placeholder="Ask anything… “does butter chicken contain nuts?”" autocomplete="off" maxlength="500" aria-label="Message">
+      <button class="send" type="submit" aria-label="Send">↑</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# The rules layer of the graph: allergens, food categories and diets.
+# Categories form an IS_A hierarchy; a category can CONTAIN an allergen
+# (everything that IS_A dairy contains milk). Diets AVOID categories or allergens.
+# Regular oats CONTAIN gluten: they are almost always cross-contaminated with wheat,
+# so coeliac guidance is to use only oats certified gluten-free.
+# Halal avoids slaughter by-products such as animal rennet (not halal-slaughtered).
+
+allergens:
+  - {id: gluten,    name: Gluten,    emoji: 🌾}
+  - {id: milk,      name: Milk,      emoji: 🥛}
+  - {id: egg,       name: Egg,       emoji: 🥚}
+  - {id: peanut,    name: Peanuts,   emoji: 🥜}
+  - {id: tree-nut,  name: Tree nuts, emoji: 🌰}
+  - {id: soy,       name: Soy,       emoji: 🫘}
+  - {id: fish,      name: Fish,      emoji: 🐟}
+  - {id: shellfish, name: Shellfish, emoji: 🦐}
+  - {id: sesame,    name: Sesame,    emoji: ⚪}
+
+categories:
+  - {id: animal-product, name: Animal product}
+  - {id: slaughter,      name: Slaughter product, is: [animal-product]}
+  - {id: meat,           name: Meat,         is: [slaughter]}
+  - {id: poultry,        name: Poultry,      is: [meat]}
+  - {id: red-meat,       name: Red meat,     is: [meat]}
+  - {id: pork,           name: Pork,         is: [meat]}
+  - {id: seafood,        name: Seafood,      is: [slaughter]}
+  - {id: fin-fish,       name: Fish,         is: [seafood], contains: [fish]}
+  - {id: shellfish,      name: Shellfish,    is: [seafood], contains: [shellfish]}
+  - {id: by-product,     name: Slaughter by-product, is: [slaughter]}
+  - {id: dairy,          name: Dairy,        is: [animal-product], contains: [milk]}
+  - {id: eggs,           name: Eggs,         is: [animal-product], contains: [egg]}
+  - {id: bee-product,    name: Bee product,  is: [animal-product]}
+  - {id: alcohol,        name: Alcohol}
+  - {id: grain,          name: Grain}
+  - {id: gluten-grain,   name: Gluten grain, is: [grain], contains: [gluten]}
+  - {id: legume,         name: Legume}
+  - {id: tree-nut,       name: Tree nut,     contains: [tree-nut]}
+  - {id: seed,           name: Seed}
+  - {id: vegetable,      name: Vegetable}
+  - {id: fruit,          name: Fruit}
+  - {id: herb-spice,     name: Herb & spice}
+  - {id: oil,            name: Oil & fat}
+  - {id: sweetener,      name: Sweetener}
+  - {id: condiment,      name: Sauce & condiment}
+  - {id: baking,         name: Baking}
+  - {id: drink,          name: Drink}
+
+diets:
+  - {id: vegan,       name: Vegan,       emoji: 🌱, avoids: [animal-product]}
+  - {id: vegetarian,  name: Vegetarian,  emoji: 🥕, avoids: [slaughter]}
+  - {id: pescatarian, name: Pescatarian, emoji: 🐟, avoids: [meat, by-product]}
+  - {id: halal,       name: Halal,       emoji: ☪️, avoids: [pork, alcohol, by-product]}
+  - {id: gluten-free, name: Gluten-free, emoji: 🌾, avoids: [gluten]}
+  - {id: dairy-free,  name: Dairy-free,  emoji: 🥛, avoids: [milk]}

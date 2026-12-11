@@ -1,0 +1,87 @@
+# (from)-[:SWAP_FOR {note, only_in}]->(to)
+# A swap is only offered when `to` is safe for everyone at the table, and
+# `only_in` (if set) limits it to recipes with one of those tags.
+
+- {from: butter,      to: olive_oil,      note: "Use about 3/4 as much oil.", only_in: [savory]}
+- {from: butter,      to: vegan_butter,   note: "Swap 1:1."}
+- {from: butter,      to: coconut_oil,    note: "Swap 1:1; works well in baking.", only_in: [baking, sweet]}
+- {from: ghee,        to: vegetable_oil,  note: "Swap 1:1."}
+- {from: milk,        to: oat_milk,       note: "Swap 1:1."}
+- {from: milk,        to: soy_milk,       note: "Swap 1:1."}
+- {from: milk,        to: almond_milk,    note: "Swap 1:1."}
+- {from: cream,       to: coconut_milk,   note: "Use full-fat coconut milk, 1:1."}
+- {from: yogurt,      to: coconut_yogurt, note: "Swap 1:1."}
+- {from: sour_cream,  to: yogurt,         note: "Swap 1:1."}
+- {from: sour_cream,  to: coconut_yogurt, note: "Swap 1:1."}
+- {from: cheddar,     to: vegan_cheese,   note: "Melts a little less; grate finely."}
+- {from: mozzarella,  to: vegan_cheese,   note: "Melts a little less; tear into small pieces."}
+- {from: parmesan,    to: nutritional_yeast, note: "2 tbsp for every 1/4 cup of parmesan."}
+- {from: feta,        to: tofu,           note: "Crumble firm tofu with lemon juice and salt."}
+- {from: paneer,      to: tofu,           note: "Use extra-firm tofu, pressed and cubed."}
+- {from: egg,         to: flax_egg,       note: "1 tbsp ground flax + 3 tbsp water per egg; rest 5 min.", only_in: [baking]}
+- {from: egg,         to: tofu,           note: "Crumble and scramble firm tofu with turmeric.", only_in: [scramble]}
+- {from: mayonnaise,  to: vegan_mayo,     note: "Swap 1:1."}
+- {from: chicken,     to: tofu,           note: "Press, cube and brown the tofu first.", only_in: [stir-fry, curry, rice, wrap, soup]}
+- {from: chicken,     to: chickpeas,      note: "Add the chickpeas in the last 10 minutes.", only_in: [curry, rice, wrap, soup]}
+- {from: beef,        to: mushrooms,      note: "Use thick-sliced mushrooms; sear hard."}
+- {from: ground_beef, to: ground_turkey,  note: "Swap 1:1."}
+- {from: ground_beef, to: red_lentils,    note: "1 cup dry lentils per 500 g; add extra stock."}
+- {from: bacon,       to: turkey_bacon,   note: "Swap 1:1; crisp it in a little oil."}
+- {from: shrimp,      to: tofu,           note: "Cube and pan-fry until golden."}
+- {from: shrimp,      to: chicken,        note: "Slice thinly so it cooks as fast."}
+- {from: salmon,      to: tofu,           note: "Use extra-firm tofu slabs; same glaze."}
+- {from: white_fish,  to: tofu,           note: "Use extra-firm tofu slabs, patted dry."}
+- {from: chicken_stock, to: vegetable_stock, note: "Swap 1:1."}
+- {from: dashi,       to: vegetable_stock, note: "Simmer with a strip of seaweed for depth."}
+- {from: fish_sauce,  to: soy_sauce,      note: "Use the same amount plus a squeeze of lime."}
+- {from: fish_sauce,  to: tamari,         note: "Use the same amount plus a squeeze of lime."}
+- {from: oyster_sauce, to: soy_sauce,     note: "Add a pinch of sugar."}
+- {from: oyster_sauce, to: tamari,        note: "Add a pinch of sugar."}
+- {from: green_curry_paste, to: vegan_curry_paste, note: "Swap 1:1."}
+- {from: red_curry_paste,   to: vegan_curry_paste, note: "Swap 1:1; add a pinch of chili flakes."}
+- {from: soy_sauce,   to: tamari,         note: "Gluten-free; swap 1:1."}
+- {from: soy_sauce,   to: coconut_aminos, note: "Soy- and gluten-free; slightly sweeter."}
+- {from: tamari,      to: coconut_aminos, note: "Soy-free; slightly sweeter."}
+- {from: caesar_dressing, to: vegan_mayo, note: "Thin with lemon juice and add crushed garlic."}
+- {from: pesto,       to: nut_free_pesto, note: "Swap 1:1."}
+- {from: pine_nuts,   to: sunflower_seeds, note: "Toast them first."}
+- {from: peanut_butter, to: sunflower_butter, note: "Swap 1:1."}
+- {from: peanut_butter, to: tahini,       note: "Swap 1:1; add a little honey or sugar."}
+- {from: peanuts,     to: sunflower_seeds, note: "Toast them for crunch."}
+- {from: cashews,     to: sunflower_seeds, note: "Soak and blend for creaminess."}
+- {from: walnuts,     to: sunflower_seeds, note: "Toast them first."}
+- {from: almonds,     to: sunflower_seeds, note: "Toast them first."}
+- {from: tahini,      to: sunflower_butter, note: "Swap 1:1."}
+- {from: sesame_oil,  to: vegetable_oil,  note: "Swap 1:1; you lose the toasty flavor."}
+- {from: spaghetti,   to: gluten_free_pasta, note: "Cook 1-2 min less, rinse briefly."}
+- {from: macaroni,    to: gluten_free_pasta, note: "Cook 1-2 min less."}
+- {from: egg_noodles, to: rice_noodles,   note: "Soak instead of boiling."}
+- {from: bread,       to: gluten_free_bread, note: "Toast it for better texture."}
+- {from: pita,        to: gluten_free_bread, note: "Toast it and use as a flatbread."}
+- {from: tortilla,    to: corn_tortilla,  note: "Warm them so they don't crack."}
+- {from: couscous,    to: quinoa,         note: "Simmer 15 min instead of soaking."}
+- {from: bulgur,      to: quinoa,         note: "Cook, then cool before mixing."}
+- {from: wheat_flour, to: gluten_free_flour, note: "Swap 1:1."}
+- {from: croutons,    to: sunflower_seeds, note: "Toast them for crunch."}
+- {from: granola,     to: oats,           note: "Toast the oats with a little honey or maple."}
+- {from: refried_beans, to: black_beans,  note: "Mash with cumin and a splash of water."}
+- {from: beer,        to: sparkling_water, note: "Ice-cold, swap 1:1 for a light batter."}
+- {from: white_wine,  to: vegetable_stock, note: "Add a squeeze of lemon."}
+- {from: honey,       to: maple_syrup,    note: "Swap 1:1."}
+- {from: lime,        to: lemon,          note: "Swap 1:1."}
+- {from: lemon,       to: lime,           note: "Swap 1:1."}
+- {from: cilantro,    to: parsley,        note: "Swap 1:1."}
+- {from: mushrooms,   to: zucchini,       note: "Cut into chunks of the same size."}
+- {from: basmati_rice, to: rice,          note: "Any long-grain rice works."}
+- {from: rice,        to: basmati_rice,   note: "Swap 1:1."}
+- {from: red_onion,   to: onion,          note: "Swap 1:1."}
+- {from: onion,       to: red_onion,      note: "Swap 1:1."}
+- {from: tomato,      to: cherry_tomatoes, note: "Halve them."}
+- {from: cherry_tomatoes, to: tomato,     note: "Chop into chunks."}
+- {from: canned_tomatoes, to: tomato,     note: "Use 4 fresh tomatoes per can, chopped."}
+- {from: spring_onion, to: onion,         note: "Use a little, finely chopped."}
+- {from: chili_flakes, to: chili_powder,  note: "Use half as much."}
+- {from: chili_powder, to: chili_flakes,  note: "Use twice as much."}
+- {from: oats,        to: gf_oats,        note: "Use oats labelled gluten-free; regular oats are usually cross-contaminated with wheat."}
+- {from: oat_milk,    to: soy_milk,       note: "Swap 1:1."}
+- {from: granola,     to: gf_oats,        note: "Toast gluten-free oats with a little honey or maple."}
